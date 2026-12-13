@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandy Admin Dashboard</title>
+  <link rel="stylesheet" href="Adim1.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="admin-topbar">
+    <div>
+      <h1 id="adminHeaderTitle">Admin Dashboard</h1>
+      <p id="adminWelcome" class="sub-text">Signed in as Admin</p>
+    </div>
+    <div class="top-actions">
+      <a href="see-customer.html" class="nav-btn gold-btn">Customer Orders</a>
+      <a href="index.html" class="nav-btn dark-btn">View Store</a>
+      <button type="button" id="signOutBtn" class="nav-btn danger-btn">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <!-- Edit Website Name -->
+    <section class="panel-card">
+      <h2>Website Name</h2>
+      <form id="siteNameForm" class="inline-form">
+        <input type="text" id="siteNameInput" placeholder="Enter website name (e.g. Markandy)" required />
+        <button type="submit" id="saveSiteNameBtn" class="btn-gold">Save Name</button>
+      </form>
+      <p id="siteNameStatus" class="status-msg"></p>
+    </section>
+
+    <!-- Add or Edit Product -->
+    <section class="panel-card">
+      <div class="panel-head">
+        <h2 id="formHeading">Add New Item</h2>
+        <button type="button" id="cancelEditBtn" class="btn-ghost hidden">Cancel Edit</button>
+      </div>
+
+      <form id="productForm" class="stack-form">
+        <input type="hidden" id="editingProductId" />
+
+        <label for="prodName">Item Name</label>
+        <input type="text" id="prodName" placeholder="e.g. Gucci Rhyton Sneaker or Nike Tech Fleece" required />
+
+        <div class="two-col">
+          <div>
+            <label for="prodPrice">Price</label>
+            <input type="text" id="prodPrice" placeholder="e.g. GHS 850 or $120" required />
+          </div>
+
+          <div>
+            <label for="prodCategory">Category</label>
+            <select id="prodCategory" required>
+              <option value="Clothes">Clothes</option>
+              <option value="Shoes">Shoes</option>
+              <option value="Watches">Watches</option>
+              <option value="Streetwear">Streetwear</option>
+            </select>
+          </div>
+        </div>
+
+        <label for="prodDesc">Description</label>
+        <textarea id="prodDesc" rows="2" placeholder="Short description, color, or fit details..."></textarea>
+
+        <label for="prodImageFile">Upload Photo (Gallery / Camera)</label>
+        <input type="file" id="prodImageFile" accept="image/*" />
+        <input type="hidden" id="existingImageUrl" />
+
+        <button type="submit" id="saveProductBtn" class="btn-gold">Save Item</button>
+      </form>
+      <p id="productStatus" class="status-msg"></p>
+    </section>
+
+    <!-- Existing Inventory List -->
+    <section class="panel-card">
+      <h2>Store Inventory (<span id="itemCount">0</span>)</h2>
+      <div id="adminProductsList" class="inventory-grid">
+        <p class="muted-text">Loading items...</p>
+      </div>
+    </section>
+  </main>
+
+  <script src="supabase-client.js"></script>
+  <script src="Admin2.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandy — Admin Sign In</title>
+  <link rel="stylesheet" href="Adsgim1.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <main class="signin-wrapper">
+    <section class="signin-card">
+      <div class="signin-header">
+        <span class="lock-badge">&#128274; Restricted Access</span>
+        <h1>Admin Sign In</h1>
+        <p class="subtitle">Enter your admin name, phone number, and secret passcode to continue.</p>
+      </div>
+
+      <form id="adminSigninForm" class="signin-form">
+        <label for="adminName">Admin Name</label>
+        <input type="text" id="adminName" placeholder="Enter your admin name" required />
+
+        <label for="adminPhone">Phone Number</label>
+        <input type="tel" id="adminPhone" placeholder="e.g. 0541234567" required />
+
+        <label for="adminPasscode">Secret Passcode</label>
+        <input type="password" id="adminPasscode" placeholder="Enter secret passcode" required />
+
+        <p id="signinError" class="error-text hidden"></p>
+
+        <button type="submit" id="signinSubmitBtn" class="submit-btn">Unlock Admin Panel</button>
+      </form>
+
+      <div class="signin-footer">
+        <a href="mark.html" class="back-link">&#8592; Back to Store</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="supabase-client.js"></script>
+  <script src="Adsgim2.js"></script>
+</body>
+</html>
+

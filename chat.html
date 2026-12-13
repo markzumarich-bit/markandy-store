@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandy — Chat</title>
+  <link rel="stylesheet" href="chat1.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="chat-topbar">
+    <div>
+      <h1 id="chatHeaderTitle">Markandy Chat</h1>
+      <p id="chatSubtitle" class="sub-text">Direct message thread</p>
+    </div>
+    <div id="chatNavActions" class="top-actions">
+      <a href="see-order.html" class="nav-btn dark-btn">My Orders</a>
+      <a href="index.html" class="nav-btn gold-btn">Store</a>
+    </div>
+  </header>
+
+  <main class="chat-shell">
+    <section id="messagesStream" class="messages-stream" aria-live="polite">
+      <p class="muted-text">Loading messages...</p>
+    </section>
+
+    <div id="attachmentPreviewBar" class="attachment-preview hidden">
+      <img id="attachmentThumb" src="" alt="Selected attachment" />
+      <span id="attachmentFileName" class="attachment-name"></span>
+      <button type="button" id="clearAttachmentBtn" class="clear-attach-btn">Remove</button>
+    </div>
+
+    <form id="chatComposer" class="chat-composer">
+      <label for="chatImageInput" class="attach-btn" title="Attach photo">&#128247;</label>
+      <input type="file" id="chatImageInput" accept="image/*" class="hidden-file" />
+
+      <input
+        type="text"
+        id="chatMessageInput"
+        placeholder="Type a message..."
+        autocomplete="off"
+      />
+
+      <button type="submit" id="sendMessageBtn" class="send-btn">Send</button>
+    </form>
+  </main>
+
+  <script src="supabase-client.js"></script>
+  <script src="chat2.js"></script>
+</body>
+</html>
+

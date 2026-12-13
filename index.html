@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandy — Luxury & Streetwear</title>
+  <link rel="stylesheet" href="mark1.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="brand-wrap">
+      <h1 id="siteTitle">Markandy</h1>
+      <span class="tagline">Luxury & Streetwear Collection</span>
+    </div>
+    <button id="menuBtn" class="hamburger-btn" aria-label="Open menu">&#9776;</button>
+  </header>
+
+  <!-- Category Filter Tabs -->
+  <nav class="category-bar" id="categoryBar">
+    <button class="cat-btn active" data-cat="All">All</button>
+    <button class="cat-btn" data-cat="Clothes">Clothes</button>
+    <button class="cat-btn" data-cat="Shoes">Shoes</button>
+    <button class="cat-btn" data-cat="Watches">Watches</button>
+    <button class="cat-btn" data-cat="Streetwear">Streetwear</button>
+  </nav>
+
+  <!-- Product Grid (1A1) -->
+  <main class="container">
+    <div id="productsGrid" class="products-grid">
+      <p class="loading-text">Loading collection...</p>
+    </div>
+  </main>
+
+  <!-- Hamburger Menu Drawer (3A1 / 9A1) -->
+  <div id="menuOverlay" class="overlay hidden">
+    <div class="drawer">
+      <div class="drawer-header">
+        <span class="drawer-title">Menu</span>
+        <button id="closeMenuBtn" class="close-btn">&times;</button>
+      </div>
+      <div id="menuLinks" class="drawer-links">
+        <!-- Populated dynamically by mark2.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Detailed Order Modal Popup (2A1) -->
+  <div id="orderOverlay" class="overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h2>Place Your Order</h2>
+        <button id="closeOrderBtn" class="close-btn">&times;</button>
+      </div>
+
+      <div class="selected-item-box">
+        <img id="orderItemImg" src="" alt="Selected Item" />
+        <div>
+          <h3 id="orderItemName">Item Name</h3>
+          <p id="orderItemPrice" class="price-tag">$0.00</p>
+          <span id="orderItemCat" class="cat-pill">Category</span>
+        </div>
+      </div>
+
+      <form id="orderForm" class="order-form">
+        <label for="customerName">Full Name</label>
+        <input type="text" id="customerName" placeholder="Enter your full name" required />
+
+        <label for="customerPhone">Phone Number</label>
+        <input type="tel" id="customerPhone" placeholder="e.g. 0541234567" required />
+
+        <label for="itemSize" id="sizeLabel">Select Size</label>
+        <select id="itemSize" required></select>
+
+        <label for="customerRegion">Region</label>
+        <input type="text" id="customerRegion" placeholder="e.g. Ashanti Region" required />
+
+        <label for="customerTown">Town / City</label>
+        <input type="text" id="customerTown" placeholder="e.g. Kumasi, Kwadaso" required />
+
+        <label for="locationDesc">Delivery Location / Landmark Description</label>
+        <textarea id="locationDesc" rows="3" placeholder="Describe your exact location or nearby landmark..." required></textarea>
+
+        <button type="submit" id="submitOrderBtn" class="primary-btn">Send Order</button>
+      </form>
+
+      <!-- Instant Confirmation Box -->
+      <div id="orderSuccessBox" class="success-box hidden">
+        <div class="check-icon">&#10004;</div>
+        <h3>Order has been sent!</h3>
+        <p>Your order details have been received by the admin. You can track your order or chat directly with us.</p>
+        <div class="success-actions">
+          <a href="see-order.html" class="primary-btn">Check My Order</a>
+          <button type="button" id="doneOrderBtn" class="secondary-btn">Continue Shopping</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="supabase-client.js"></script>
+  <script src="mark2.js"></script>
+</body>
+</html>
+

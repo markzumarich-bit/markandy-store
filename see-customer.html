@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandy — Customer Orders</title>
+  <link rel="stylesheet" href="see-customer.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="cust-topbar">
+    <div>
+      <h1 id="custHeaderTitle">Customer Orders</h1>
+      <p id="custAdminSub" class="sub-text">Admin order &amp; delivery management</p>
+    </div>
+    <div class="top-actions">
+      <a href="admin.html" class="nav-btn gold-btn">&#8592; Admin Panel</a>
+      <a href="index.html" class="nav-btn dark-btn">Store</a>
+      <button type="button" id="custSignOutBtn" class="nav-btn danger-btn">Sign Out</button>
+    </div>
+  </header>
+
+  <main class="cust-container">
+    <section class="filter-bar">
+      <input
+        type="search"
+        id="orderSearchInput"
+        placeholder="Search by customer, phone, item, or town..."
+      />
+      <select id="statusFilterSelect">
+        <option value="ALL">All Statuses</option>
+        <option value="Pending">Pending</option>
+        <option value="Confirmed">Confirmed</option>
+        <option value="Delivered">Delivered</option>
+        <option value="Cancelled">Cancelled</option>
+      </select>
+    </section>
+
+    <p id="custStatusBanner" class="status-banner hidden"></p>
+
+    <section id="allCustomerOrdersList" class="cust-orders-list">
+      <p class="muted-text">Loading customer orders...</p>
+    </section>
+  </main>
+
+  <script src="supabase-client.js"></script>
+  <script src="see-customer2.js"></script>
+</body>
+</html>
+

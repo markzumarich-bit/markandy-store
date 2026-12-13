@@ -1,0 +1,269 @@
+/* Adim1.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+  background-color: #0d0d0f;
+  color: #f5f5f7;
+  min-height: 100vh;
+}
+
+.admin-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  background: #141418;
+  border-bottom: 1px solid #26262e;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.admin-topbar h1 {
+  font-size: 1.35rem;
+  color: #d4af37;
+}
+
+.sub-text {
+  font-size: 0.82rem;
+  color: #a0a0ab;
+  margin-top: 2px;
+}
+
+.top-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.nav-btn {
+  text-decoration: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border: 1px solid transparent;
+  cursor: pointer;
+}
+
+.gold-btn {
+  background: #d4af37;
+  color: #0d0d0f;
+}
+
+.dark-btn {
+  background: #1f1f27;
+  color: #f5f5f7;
+  border-color: #343440;
+}
+
+.danger-btn {
+  background: #3a171b;
+  color: #ff8a93;
+  border-color: #69252c;
+}
+
+.admin-container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.panel-card {
+  background: #16161c;
+  border: 1px solid #282834;
+  border-radius: 12px;
+  padding: 18px;
+}
+
+.panel-card h2 {
+  font-size: 1.1rem;
+  color: #d4af37;
+  margin-bottom: 12px;
+}
+
+.panel-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.panel-head h2 {
+  margin-bottom: 0;
+}
+
+.inline-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.inline-form input {
+  flex: 1;
+  min-width: 200px;
+}
+
+.stack-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.stack-form label {
+  font-size: 0.85rem;
+  color: #c5c5d0;
+  font-weight: 600;
+}
+
+.two-col {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 12px;
+}
+
+.two-col > div {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+input,
+select,
+textarea {
+  background: #101014;
+  border: 1px solid #2f2f3b;
+  color: #ffffff;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  width: 100%;
+}
+
+.btn-gold {
+  background: #d4af37;
+  color: #0d0d0f;
+  border: none;
+  padding: 11px 16px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-gold:hover {
+  background: #e5c14b;
+}
+
+.btn-ghost {
+  background: #22222c;
+  color: #d4d4de;
+  border: 1px solid #353544;
+  padding: 6px 12px;
+  border-radius: 7px;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.status-msg {
+  margin-top: 8px;
+  font-size: 0.86rem;
+  color: #4ade80;
+  min-height: 18px;
+}
+
+.muted-text {
+  color: #9e9ea8;
+  font-size: 0.9rem;
+}
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 14px;
+}
+
+.inv-card {
+  background: #1c1c24;
+  border: 1px solid #2c2c38;
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.inv-card img {
+  width: 100%;
+  height: 155px;
+  object-fit: cover;
+  background: #121216;
+}
+
+.inv-body {
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.inv-cat {
+  font-size: 0.72rem;
+  color: #d4af37;
+  background: #282834;
+  padding: 2px 7px;
+  border-radius: 5px;
+  width: fit-content;
+}
+
+.inv-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+}
+
+.inv-price {
+  font-size: 0.92rem;
+  color: #d4af37;
+  font-weight: 700;
+}
+
+.inv-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.edit-btn,
+.del-btn {
+  flex: 1;
+  padding: 7px;
+  border-radius: 6px;
+  border: none;
+  font-weight: 700;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.edit-btn {
+  background: #2b3a55;
+  color: #a8c7ff;
+}
+
+.del-btn {
+  background: #4a1c22;
+  color: #ff99a2;
+}

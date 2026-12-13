@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markandy — My Orders</title>
+  <link rel="stylesheet" href="see-order.css" />
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <header class="order-topbar">
+    <div>
+      <h1 id="orderStoreTitle">My Orders</h1>
+      <p class="sub-text">Track your placed orders and message admin</p>
+    </div>
+    <div id="orderNavActions" class="top-actions">
+      <a href="index.html" class="nav-btn gold-btn">&#8592; Back to Shop</a>
+    </div>
+  </header>
+
+  <main class="order-container">
+    <section class="action-bar">
+      <button type="button" id="chatAdminBtn" class="chat-btn">&#128172; Chat with Admin</button>
+      <button type="button" id="clearOrderBtn" class="clear-btn">&#128465; Clear Order</button>
+    </section>
+
+    <p id="orderStatusMsg" class="status-banner hidden"></p>
+
+    <section id="customerOrdersList" class="orders-list">
+      <p class="muted-text">Loading your orders...</p>
+    </section>
+  </main>
+
+  <script src="supabase-client.js"></script>
+  <script src="see-order2.js"></script>
+</body>
+</html>
+
