@@ -108,7 +108,7 @@ body {
 }
 
 .product-card img {
-  width: 100%;
+  width: 150%;
   height: 200px;
   object-fit: contain;
   background: #ffffff;
