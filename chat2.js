@@ -79,8 +79,10 @@ async function loadMessages(forceScroll = false) {
       return `
         <div class="msg-row ${isOutgoing ? "outgoing" : "incoming"}">
           <div class="msg-bubble">
-            ${photoHtml}
-            ${textHtml}
+           ${photoHtml}
+        ${textHtml}
+        <button type="button" class="del-msg-btn" onclick="deleteMessage('${msg.id}')">Delete</button>
+      </div>
           </div>
           <span class="msg-time">${isOutgoing ? "You" : (msg.sender_role === "admin" ? "Admin" : "Customer")}${timeStr ? " &bull; " + timeStr : ""}</span>
         </div>
@@ -94,7 +96,18 @@ async function loadMessages(forceScroll = false) {
     requestAnimationFrame(() => scrollStreamToBottom(!forceScroll));
   }
 }
-
+window.deleteMessage = async function (id) {
+  if (!id) return;
+  const { error } = await sb.from("messages").delete().eq("id", id);
+  if (error) {
+    alert("Could not delete message: " + error.message);
+    return;
+  }
+  lastRenderedCount = 0;
+  if (typeof loadMessages === "function") {
+    await loadMessages(false);
+  }
+};
 function escapeHtml(str) {
   return String(str)
     .replace(/&/g, "&amp;")
