@@ -108,11 +108,13 @@ body {
 }
 
 .product-card img {
+  display: block;
   width: 100%;
   height: 210px;
   object-fit: contain;
-  background: #ffffff;
-  cursor: pointer;
+  object-position: center;
+  margin: 0 auto;
+  background: #141418; /* or #ffffff if you prefer light blending */
 }
 
 .product-info {
