@@ -51,7 +51,7 @@ async function loadAdminProducts() {
         <div class="inv-body">
           <span class="inv-cat">${item.category}</span>
           <div class="inv-title">${item.name}</div>
-          <div class="inv-price">${item.price}</div>
+          <div class="inv-price">GH₵ ${item.price}</div>
           <p class="muted-text">${item.description || ""}</p>
           <div class="inv-actions">
             <button type="button" class="edit-btn" onclick="startEditProduct('${item.id}')">Edit</button>
