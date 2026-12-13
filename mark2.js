@@ -56,7 +56,7 @@ function renderProducts(category) {
           <span class="cat-pill">${item.category}</span>
           <h3>${item.name}</h3>
           <p class="product-desc">${item.description || ""}</p>
-          <p class="price-tag">${item.price}</p>
+         <p class="price-tag">GH₵ ${item.price}</p>
           <button class="order-btn" onclick="openOrderModal('${item.id}')">Order Now</button>
         </div>
       </div>
